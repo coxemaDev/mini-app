@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>coxemaDev — О команде</title>
+    <!-- Правильная ссылка на скрипт Telegram Mini Apps -->
+    <script src="https://telegram.org"></script>
+    <style>
+        /* Адаптация цветов под тему пользователя в Telegram */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--tg-theme-bg-color, #18222d);
+            color: var(--tg-theme-text-color, #ffffff);
+            margin: 0;
+            padding: 16px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        .header h1 {
+            margin: 0 0 8px 0;
+            font-size: 24px;
+        }
+        .header p {
+            margin: 0;
+            color: var(--tg-theme-hint-color, #8e98a3);
+            font-size: 14px;
+        }
+        .card {
+            background-color: var(--tg-theme-secondary-bg-color, #232e3c);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+        /* Блок для размещения фотки напротив имени */
+        .member-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 10px;
+        }
+        .avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        .card h3 {
+            margin: 0;
+            font-size: 18px;
+        }
+        .role {
+            display: inline-block;
+            background-color: var(--tg-theme-button-color, #5288c1);
+            color: var(--tg-theme-button-text-color, #ffffff);
+            font-size: 12px;
+            padding: 3px 8px;
+            border-radius: 6px;
+            margin-bottom: 6px;
+        }
+        .card p {
+            margin: 0;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        /* Картинка тюленя снизу */
+        .seal-box {
+            margin-top: 16px;
+            text-align: center;
+        }
+        .seal-img {
+            width: 100%;
+            max-height: 400px;
+            border-radius: 12px;
+            object-fit: cover;
+        }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            margin-top: 16px;
+            background-color: var(--tg-theme-button-color, #5288c1);
+            color: var(--tg-theme-button-text-color, #ffffff);
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>coxemaDev 💘</h1>
+        <p>Разработка ботов, веб-приложений и автоматизация</p>
+    </div>
+
+    <div class="card">
+        <div class="member-row">
+            <img src="coxema.jpg" alt="coxema" class="avatar">
+            <div>
+                <span class="role">Повелитель / Overlord</span>
+                <h3>coxema</h3>
+            </div>
+        </div>
+        <p>Архитектура проектов, разработка Telegram-ботов на Python и управление командой (из одного человека).</p>
+    </div>
+
+    <!-- Тюлень снизу -->
+    <div class="seal-box">
+        <img src="seal.jpg" alt="Тюлень" class="seal-img">
+    </div>
+
+    <button class="btn" onclick="tg.close()">Закрыть приложение</button>
+
+    <script>
+        // Инициализация Telegram WebApp
+        const tg = window.Telegram.WebApp;
+        tg.ready();
+        tg.expand(); // Развернуть окно на всю высоту
+    </script>
+
+</body>
+</html>

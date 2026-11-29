@@ -5,9 +5,9 @@
 ![Превью приложения](seal.jpg)
 
 ## 🚀 О проекте
-* **Демо:** [Открыть веб-версию](https://github.io)
-* **Бот обратной связи:** [@coxema_bot](https://t.me)
-* **Био создателя:** [@coxema_bio](https://t.me)
+* **Демо:** [Открыть веб-версию]([https://github.io](https://coxemadev.github.io/mini-app/)
+* **Бот обратной связи:** [@coxema_bot](https://t.me/@coxema_bot)
+* **Био создателя:** [@coxema_bio](https://t.me/@coxema_bio)
 
 ## 🛠 Стек технологий
 * **HTML5 / CSS3** — адаптивная верстка с автоматической подстройкой под тему оформления клиента Telegram (`--tg-theme-*`).

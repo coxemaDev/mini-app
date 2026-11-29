@@ -1,13 +1,13 @@
 # coxemaDev 💘 — Telegram Mini App
 
-Официальное мини-приложение для Telegram-бота [@coxema_bot](https://t.me/@coxema_bot). Содержит информацию о деятельности команды и основателе.
+Официальное мини-приложение для Telegram-бота [@coxema_bot](https://t.me/coxema_bot). Содержит информацию о деятельности команды и основателе.
 
 ![Превью приложения](seal.jpg)
 
 ## 🚀 О проекте
 * **Демо:** [Открыть веб-версию](https://coxemadev.github.io/mini-app/)
-* **Бот обратной связи:** [@coxema_bot](https://t.me/@coxema_bot)
-* **Био создателя:** [@coxema_bio](https://t.me/@coxema_bio)
+* **Бот обратной связи:** [@coxema_bot](https://t.me/coxema_bot)
+* **Био создателя:** [@coxema_bio](https://t.me/coxema_bio)
 
 ## 🛠 Стек технологий
 * **HTML5 / CSS3** — адаптивная верстка с автоматической подстройкой под тему оформления клиента Telegram (`--tg-theme-*`).

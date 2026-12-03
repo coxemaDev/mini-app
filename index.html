@@ -4,18 +4,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>coxemaDev — О команде</title>
-    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="https://telegram.org"></script>
     <style>
         :root {
             --bg-color: #0d0d0f;
             --text-color: #f5f5f7;
+            --text-secondary: #d1d1d6;
             --hint-color: #8e8e93;
             --link-color: #5ac8fa;
-            --button-color: #2c2c2e;
-            --button-text-color: #ffffff;
             --accent-color: #5613ff;
             --secondary-bg: #1c1c1e;
             --border-color: #2c2c2e;
+        }
+
+        [data-theme="light"] {
+            --bg-color: #f2f2f7;
+            --text-color: #1c1c1e;
+            --text-secondary: #3a3a3c;
+            --hint-color: #6c6c70;
+            --link-color: #007aff;
+            --accent-color: #5613ff;
+            --secondary-bg: #ffffff;
+            --border-color: #e5e5ea;
         }
 
         body {
@@ -26,11 +36,35 @@
             padding: 16px;
             line-height: 1.5;
             -webkit-font-smoothing: antialiased;
+            transition: background-color 0.25s ease, color 0.25s ease;
         }
 
         .container {
             max-width: 480px;
             margin: 0 auto;
+        }
+
+        .top-controls {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .control-btn {
+            background-color: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 6px 12px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.1s ease;
+        }
+
+        .control-btn:active {
+            transform: scale(0.95);
         }
 
         header {
@@ -55,6 +89,7 @@
             border-radius: 14px;
             padding: 16px;
             margin-bottom: 16px;
+            transition: background-color 0.25s ease, border-color 0.25s ease;
         }
 
         .card h2 {
@@ -95,9 +130,8 @@
         .bio {
             font-size: 13px;
             margin: 0;
-            color: #d1d1d6;
+            color: var(--text-secondary);
         }
-
         .seal-container {
             margin: 0 0 16px 0;
             text-align: center;
@@ -126,13 +160,14 @@
             border-radius: 8px;
             font-size: 13px;
             font-weight: 500;
+            transition: background-color 0.25s ease, border-color 0.25s ease;
         }
 
         .list {
             margin: 0;
             padding-left: 18px;
             font-size: 14px;
-            color: #d1d1d6;
+            color: var(--text-secondary);
         }
 
         .list li {
@@ -156,7 +191,7 @@
             text-decoration: none;
             color: var(--text-color);
             margin-bottom: 8px;
-            transition: opacity 0.2s;
+            transition: opacity 0.2s, background-color 0.25s ease, border-color 0.25s ease;
         }
 
         .project-link:last-child {
@@ -196,7 +231,7 @@
             font-weight: 600;
             cursor: pointer;
             text-align: center;
-            transition: opacity 0.2s;
+            transition: opacity 0.2s, background-color 0.25s ease;
         }
 
         .btn:active {
@@ -217,32 +252,33 @@
 </head>
 <body>
     <div class="container">
+        <div class="top-controls">
+            <button class="control-btn" id="langToggle" onclick="toggleLang()">EN</button>
+            <button class="control-btn" id="themeToggle" onclick="toggleTheme()">☀️</button>
+        </div>
+
         <header>
             <h1>coxemaDev 💘</h1>
-            <p class="subtitle">Разработка ботов, веб-приложений и автоматизация</p>
+            <p class="subtitle" data-i18n="subtitle">Разработка ботов, веб-приложений и автоматизация</p>
         </header>
 
-        <!-- Команда -->
         <div class="card">
-            <h2>👑 Команда</h2>
+            <h2 data-i18n="teamTitle">👑 Команда</h2>
             <div class="profile">
                 <img src="coxema.jpg" alt="coxema" class="avatar">
                 <div>
-                    <span class="role">Повелитель / Overlord</span>
+                    <span class="role" data-i18n="role">Повелитель / Overlord</span>
                     <div class="name">coxema</div>
-                    <p class="bio">Архитектура проектов, разработка Telegram-ботов и управление командой (из одного человека).</p>
+                    <p class="bio" data-i18n="bio">Архитектура проектов, разработка Telegram-ботов и управление командой (из одного человека).</p>
                 </div>
             </div>
         </div>
 
-        <!-- Огромный тюлень -->
         <div class="seal-container">
             <img src="seal.jpg" alt="Тюлень" class="big-seal">
         </div>
-
-        <!-- Стек технологий -->
         <div class="card">
-            <h2>🛠 Стек технологий</h2>
+            <h2 data-i18n="stackTitle">🛠 Стек технологий</h2>
             <div class="tags">
                 <span class="tag">Python</span>
                 <span class="tag">C++</span>
@@ -252,46 +288,118 @@
             </div>
         </div>
 
-        <!-- Услуги -->
         <div class="card">
-            <h2>🚀 Чем могу помочь</h2>
+            <h2 data-i18n="servicesTitle">🚀 Чем могу помочь</h2>
             <ul class="list">
-                <li><strong>Telegram-боты под ключ</strong> — от архитектуры до запуска на сервере.</li>
-                <li><strong>Telegram Mini Apps</strong> — веб-приложения с нативной интеграцией в мессенджер.</li>
+                <li data-i18n="service1"><strong>Telegram-боты под ключ</strong> — от архитектуры до запуска на сервере.</li>
+                <li data-i18n="service2"><strong>Telegram Mini Apps</strong> — веб-приложения с нативной интеграцией в мессенджер.</li>
             </ul>
         </div>
 
-        <!-- Проекты -->
         <div class="card">
-            <h2>📂 Проекты</h2>
+            <h2 data-i18n="projectsTitle">📂 Проекты</h2>
             <a href="#" class="project-link" onclick="openTg('https://t.me/coxema_bot'); return false;">
                 <span class="project-title">coxema dm💘 (@coxema_bot)</span>
-                <span class="project-desc">Бот обратной связи и личный ассистент</span>
+                <span class="project-desc" data-i18n="proj1Desc">Бот обратной связи и личный ассистент</span>
             </a>
             <a href="#" class="project-link" onclick="openExt('https://github.com/coxemaDev/mini-app'); return false;">
                 <span class="project-title">GitHub: coxemaDev/mini-app</span>
-                <span class="project-desc">Исходный код этого мини-приложения</span>
+                <span class="project-desc" data-i18n="proj2Desc">Исходный код этого мини-приложения</span>
             </a>
         </div>
 
-        <!-- Кнопки действий -->
         <div class="actions">
-            <button class="btn btn-primary" onclick="openTg('https://t.me/coxema_bot')">Написать в бота</button>
-            <button class="btn btn-secondary" onclick="closeApp()">Закрыть приложение</button>
+            <button class="btn btn-primary" data-i18n="btnContact" onclick="openTg('https://t.me')">Написать в бота</button>
+            <button class="btn btn-secondary" data-i18n="btnClose" onclick="closeApp()">Закрыть приложение</button>
         </div>
     </div>
 
     <script>
-        const tg = window.Telegram.WebApp;
-        tg.ready();
-        tg.expand();
+        const tg = window.Telegram && window.Telegram.WebApp;
+        if (tg) {
+            tg.ready();
+            tg.expand();
+        }
 
-        // Красим шапку и фон самого окна Telegram в черный цвет
-        if (tg.setHeaderColor) tg.setHeaderColor('#0d0d0f');
-        if (tg.setBackgroundColor) tg.setBackgroundColor('#0d0d0f');
+        const translations = {
+            ru: {
+                pageTitle: "coxemaDev — О команде",
+                subtitle: "Разработка ботов, веб-приложений и автоматизация",
+                teamTitle: "👑 Команда",
+                role: "Повелитель / Overlord",
+                bio: "Архитектура проектов, разработка Telegram-ботов и управление командой (из одного человека).",
+                stackTitle: "🛠 Стек технологий",
+                servicesTitle: "🚀 Чем могу помочь",
+                service1: "<strong>Telegram-боты под ключ</strong> — от архитектуры до запуска на сервере.",
+                service2: "<strong>Telegram Mini Apps</strong> — веб-приложения с нативной интеграцией в мессенджер.",
+                projectsTitle: "📂 Проекты",
+                proj1Desc: "Бот обратной связи и личный ассистент",
+                proj2Desc: "Исходный код этого мини-приложения",
+                btnContact: "Написать в бота",
+                btnClose: "Закрыть приложение"
+            },
+            en: {
+                pageTitle: "coxemaDev — About Team",
+                subtitle: "Bot development, web apps & automation",
+                teamTitle: "👑 Team",
+                role: "Overlord",
+                bio: "Project architecture, Telegram bot development, and team management (of one person).",
+                stackTitle: "🛠 Tech Stack",
+                servicesTitle: "🚀 How I Can Help",
+                service1: "<strong>Turnkey Telegram Bots</strong> — from architecture to server deployment.",
+                service2: "<strong>Telegram Mini Apps</strong> — web apps with native messenger integration.",
+                projectsTitle: "📂 Projects",
+                proj1Desc: "Feedback bot and personal assistant",
+                proj2Desc: "Source code of this mini-app",
+                btnContact: "Message Bot",
+                btnClose: "Close App"
+            }
+        };
+
+        let currentTheme = localStorage.getItem('theme') || 'dark';
+
+        function applyTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            document.getElementById('themeToggle').textContent = theme === 'dark' ? 'Light' : 'Dark';
+            const bgColor = theme === 'dark' ? '#0d0d0f' : '#f2f2f7';
+            if (tg) {
+                if (tg.setHeaderColor) tg.setHeaderColor(bgColor);
+                if (tg.setBackgroundColor) tg.setBackgroundColor(bgColor);
+            }
+        }
+
+        function toggleTheme() {
+            currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('theme', currentTheme);
+            applyTheme(currentTheme);
+        }
+
+        let currentLang = localStorage.getItem('lang') || 'ru';
+
+        function applyLang(lang) {
+            document.documentElement.lang = lang;
+            document.getElementById('langToggle').textContent = lang === 'ru' ? 'EN' : 'RU';
+            document.title = translations[lang].pageTitle;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    el.innerHTML = translations[lang][key];
+                }
+            });
+        }
+
+        function toggleLang() {
+            currentLang = currentLang === 'ru' ? 'en' : 'ru';
+            localStorage.setItem('lang', currentLang);
+            applyLang(currentLang);
+        }
+
+        applyTheme(currentTheme);
+        applyLang(currentLang);
 
         function openTg(url) {
-            if (tg.openTelegramLink) {
+            if (tg && tg.openTelegramLink) {
                 tg.openTelegramLink(url);
             } else {
                 window.open(url, '_blank');
@@ -299,7 +407,7 @@
         }
 
         function openExt(url) {
-            if (tg.openLink) {
+            if (tg && tg.openLink) {
                 tg.openLink(url);
             } else {
                 window.open(url, '_blank');
@@ -307,7 +415,11 @@
         }
 
         function closeApp() {
-            tg.close();
+            if (tg && tg.close) {
+                tg.close();
+            } else {
+                window.close();
+            }
         }
     </script>
 </body>
